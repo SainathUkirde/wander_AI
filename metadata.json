@@ -1,0 +1,6 @@
+{
+  "name": "WanderAI – Smart AI Trip Planner",
+  "description": "AI-enabled full-stack trip planner application generating personalized itineraries, budget breakdowns, packing lists, and destination guides powered by Google Gemini API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

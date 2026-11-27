@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderAI – Smart AI Trip Planner</title>
+  <meta name="description" content="Plan Your Journey. Let AI Create the Adventure. AI-enabled full-stack trip planner generating custom itineraries, budgets, packing lists, and local guides powered by Google Gemini API." />
+  <meta property="og:title" content="WanderAI – Smart AI Trip Planner" />
+  <meta property="og:description" content="AI-enabled full-stack trip planner powered by Google Gemini API." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Poppins, Inter, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- ========================================================================
+       Sticky Navigation Bar
+       ======================================================================== -->
+  <header class="navbar glass-nav">
+    <div class="container nav-container">
+      <a href="#hero" class="nav-brand">
+        <div class="nav-logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"/>
+          </svg>
+        </div>
+        <span class="nav-title">WanderAI</span>
+        <span class="nav-badge">Practical No. 08</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#planner" class="nav-link">Plan Trip</a></li>
+        <li><a href="#destinations" class="nav-link">Destinations</a></li>
+        <li><a href="#my-trips" class="nav-link">My Trips (<span id="my-trips-count">0</span>)</a></li>
+        <li><a href="#feedback" class="nav-link">Feedback</a></li>
+        <li><a href="#" id="btn-open-viva" class="nav-link">Project / Viva</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle Theme">
+          <!-- Icon injected by JS -->
+        </button>
+        <button class="btn-primary" onclick="document.getElementById('planner').scrollIntoView({behavior: 'smooth'})">
+          Plan My Trip
+        </button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       Full-Screen Hero with Destination Video Crossfade Background
+       ======================================================================== -->
+  <section id="hero" class="hero-section">
+    <!-- Dual-Layer Video / Image crossfade background -->
+    <div class="hero-media-container">
+      <video id="hero-video-1" class="hero-media-layer active" autoplay muted loop playsinline></video>
+      <img id="hero-img-1" class="hero-media-layer" alt="Scenic Background Layer 1" />
+      
+      <video id="hero-video-2" class="hero-media-layer" muted loop playsinline></video>
+      <img id="hero-img-2" class="hero-media-layer" alt="Scenic Background Layer 2" />
+    </div>
+
+    <!-- Subtle 5-10% overlay so landscape is crisp yet text is crystal legible -->
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge-wrap">
+            <span class="hero-badge-dot"></span>
+            <span class="hero-badge-text">AI-POWERED TRAVEL PLANNING</span>
+            <span class="hero-badge-sub">Google Gemini 3.8 Flash</span>
+          </div>
+
+          <h1 class="hero-title">
+            Your Dream Trip,<br />
+            <span>Planned by AI.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Tell us where you want to go, how long you want to stay, and what you love. WanderAI creates a personalized travel experience in seconds.
+          </p>
+
+          <div class="hero-cta-group">
+            <button class="btn-primary btn-generate" onclick="document.getElementById('planner').scrollIntoView({behavior: 'smooth'})">
+              ✨ Plan My Trip
+            </button>
+            <button class="btn-secondary" onclick="document.getElementById('destinations').scrollIntoView({behavior: 'smooth'})">
+              Explore Destinations 🌍
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value">10K+</span>
+              <span class="stat-label">Trips Planned</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">50+</span>
+              <span class="stat-label">Destinations</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">24/7</span>
+              <span class="stat-label">AI Assistant</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Glassmorphic Quick Planner Card -->
+        <div>
+          <div class="hero-card glass-panel">
+            <div class="hero-card-header">
+              <h3 class="hero-card-title">
+                <span>✈️</span> Instant Quick Planner
+              </h3>
+              <span class="hero-card-badge">Instant</span>
+            </div>
+
+            <div class="quick-input-group">
+              <label class="quick-label">Where do you want to go?</label>
+              <input type="text" id="hero-quick-dest" class="quick-input" placeholder="e.g., Ladakh, Paris, Goa, Dubai..." />
+            </div>
+
+            <div class="quick-input-group">
+              <label class="quick-label">Duration</label>
+              <select id="hero-quick-days" class="quick-input">
+                <option value="3">3 Days (Long Weekend)</option>
+                <option value="5" selected>5 Days (Standard Trip)</option>
+                <option value="7">7 Days (Full Week)</option>
+                <option value="10">10 Days (Grand Tour)</option>
+              </select>
+            </div>
+
+            <div class="quick-tags-wrap">
+              <span class="quick-tag" onclick="populatePlannerWith('Ladakh', 6)">🏔️ Ladakh</span>
+              <span class="quick-tag" onclick="populatePlannerWith('Jammu & Kashmir', 5)">🛶 Kashmir</span>
+              <span class="quick-tag" onclick="populatePlannerWith('Paris', 5)">🗼 Paris</span>
+              <span class="quick-tag" onclick="populatePlannerWith('Switzerland', 7)">🧀 Swiss</span>
+              <span class="quick-tag" onclick="populatePlannerWith('Goa', 4)">🏖️ Goa</span>
+              <span class="quick-tag" onclick="populatePlannerWith('Dubai', 5)">🏙️ Dubai</span>
+            </div>
+
+            <button id="hero-quick-plan-btn" class="btn-primary" style="width: 100%; justify-content: center;">
+              Customize & Generate Itinerary →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Video Controller Widget (Bottom-Right) -->
+    <div class="video-controller-bar">
+      <div id="curr-dest-name" class="curr-dest-info">
+        📍 Jammu & Kashmir, India
+      </div>
+      <div id="dest-indicators-container" class="dest-indicators">
+        <!-- Rendered by JS -->
+      </div>
+      <button id="toggle-hero-video" class="video-toggle-btn" title="Pause / Play Background Video">
+        ⏸️
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       Sub-Hero Sections Wrapper — clean background without a road video
+       ======================================================================== -->
+  <div class="sub-hero-sections-wrapper">
+
+    <!-- ========================================================================
+         AI Trip Planner Section
+         ======================================================================== -->
+    <section id="planner" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">AI ITINERARY ARCHITECT</span>
+        <h2 class="section-title">Where Are You Going?</h2>
+        <p class="section-subtitle">
+          Customize your travel preferences and let Google Gemini AI architect your day-by-day itinerary, budget allocations, stay recommendations, and packing essentials.
+        </p>
+      </div>
+
+      <div class="planner-form-card glass-panel">
+        <form id="trip-planner-form">
+          <div class="planner-grid">
+            
+            <!-- Destination Input -->
+            <div class="form-group col-span-2">
+              <label class="form-label" for="planner-destination">
+                <span>📍</span> Destination Name *
+              </label>
+              <input type="text" id="planner-destination" class="form-input" placeholder="e.g. Paris, Ladakh, Jammu & Kashmir, Goa, Switzerland, Dubai..." required />
+              
+              <div class="popular-dest-chips">
+                <span class="dest-chip" data-dest="Ladakh">🏔️ Ladakh</span>
+                <span class="dest-chip" data-dest="Jammu & Kashmir">🛶 Kashmir</span>
+                <span class="dest-chip" data-dest="Paris">🗼 Paris</span>
+                <span class="dest-chip" data-dest="London">💂 London</span>
+                <span class="dest-chip" data-dest="Switzerland">🏔️ Switzerland</span>
+                <span class="dest-chip" data-dest="Manali">🌲 Manali</span>
+                <span class="dest-chip" data-dest="Goa">🏖️ Goa</span>
+                <span class="dest-chip" data-dest="Dubai">🏙️ Dubai</span>
+              </div>
+            </div>
+
+            <!-- Starting Location -->
+            <div class="form-group">
+              <label class="form-label" for="planner-starting-loc">
+                <span>🛫</span> Starting Location
+              </label>
+              <input type="text" id="planner-starting-loc" class="form-input" placeholder="e.g. Mumbai, New Delhi, New York..." />
+            </div>
+
+            <!-- Travelers -->
+            <div class="form-group">
+              <label class="form-label" for="planner-travelers">
+                <span>👥</span> Number of Travelers
+              </label>
+              <select id="planner-travelers" class="form-select">
+                <option value="1">Solo Traveler (1)</option>
+                <option value="2" selected>Couple / Pair (2)</option>
+                <option value="4">Family (4)</option>
+                <option value="6">Friends Group (6)</option>
+                <option value="8">Large Group (8+)</option>
+              </select>
+            </div>
+
+            <!-- Trip Duration Slider -->
+            <div class="form-group">
+              <label class="form-label">
+                <span>⏱️</span> Trip Duration (1–30 Days)
+              </label>
+              <div class="slider-container">
+                <input type="range" id="planner-duration" class="range-slider" min="1" max="30" value="5" />
+                <span id="duration-val-badge" class="slider-val-badge">5 Days</span>
+              </div>
+            </div>
+
+            <!-- Travel Date -->
+            <div class="form-group">
+              <label class="form-label" for="planner-date">
+                <span>📅</span> Approximate Travel Date
+              </label>
+              <input type="date" id="planner-date" class="form-input" />
+            </div>
+
+            <!-- Budget & Currency -->
+            <div class="form-group">
+              <label class="form-label" for="planner-budget">
+                <span>💰</span> Estimated Total Budget *
+              </label>
+              <div class="input-with-currency">
+                <select id="planner-currency" class="form-select currency-select">
+                  <option value="INR" selected>INR (₹)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                </select>
+                <input type="number" id="planner-budget" class="form-input" value="45000" min="1000" step="500" required />
+              </div>
+            </div>
+
+            <!-- Travel Style Cards Grid -->
+            <div class="form-group col-span-3">
+              <label class="form-label">
+                <span>🎨</span> Choose Your Travel Styles
+              </label>
+              <p class="style-selection-hint">Select all that match your trip — you can choose more than one.</p>
+              <div class="style-selector-grid">
+                <div class="style-card selected" data-style="Adventure" role="checkbox" aria-checked="true" tabindex="0">
+                  <span class="style-icon">🏔️</span>
+                  <span class="style-name">Adventure</span>
+                </div>
+                <div class="style-card" data-style="Luxury" role="checkbox" aria-checked="false" tabindex="0">
+                  <span class="style-icon">✨</span>
+                  <span class="style-name">Luxury</span>
+                </div>
+                <div class="style-card" data-style="Budget" role="checkbox" aria-checked="false" tabindex="0">
+                  <span class="style-icon">🎒</span>
+                  <span class="style-name">Budget</span>
+                </div>
+                <div class="style-card" data-style="Relaxation" role="checkbox" aria-checked="false" tabindex="0">
+                  <span class="style-icon">🌿</span>
+                  <span class="style-name">Relaxation</span>
+                </div>
+                <div class="style-card" data-style="Family" role="checkbox" aria-checked="false" tabindex="0">
+                  <span class="style-icon">👨‍👩‍👧‍👦</span>
+                  <span class="style-name">Family</span>
+                </div>
+                <div class="style-card" data-style="Romantic" role="checkbox" aria-checked="false" tabindex="0">
+                  <span class="style-icon">💖</span>
+                  <span class="style-name">Romantic</span>
+                </div>
+                <div class="style-card" data-style="Cultural" role="checkbox" aria-checked="false" tabindex="0">
+                  <span class="style-icon">🏛️</span>
+                  <span class="style-name">Cultural</span>
+                </div>
+                <div class="style-card" data-style="Nature" role="checkbox" aria-checked="false" tabindex="0">
+                  <span class="style-icon">🌲</span>
+                  <span class="style-name">Nature</span>
+                </div>
+                <div class="style-card" data-style="Photography" role="checkbox" aria-checked="false" tabindex="0">
+                  <span class="style-icon">📸</span>
+                  <span class="style-name">Photography</span>
+                </div>
+                <div class="style-card" data-style="Backpacking" role="checkbox" aria-checked="false" tabindex="0">
+                  <span class="style-icon">🗺️</span>
+                  <span class="style-name">Backpacking</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Accommodation, Food, Transportation -->
+            <div class="form-group">
+              <label class="form-label" for="planner-accommodation">
+                <span>🏨</span> Accommodation Preference
+              </label>
+              <select id="planner-accommodation" class="form-select">
+                <option value="Hotel" selected>Comfort Hotel</option>
+                <option value="Budget Hotel">Budget Hotel / Guest House</option>
+                <option value="Luxury Hotel">Luxury 5-Star Hotel</option>
+                <option value="Hostel">Hostel / Dormitory</option>
+                <option value="Resort">Scenic Resort</option>
+                <option value="Homestay">Authentic Homestay</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="planner-food">
+                <span>🍽️</span> Food Preference
+              </label>
+              <select id="planner-food" class="form-select">
+                <option value="No Preference" selected>No Preference (Open to all)</option>
+                <option value="Vegetarian">Strictly Vegetarian</option>
+                <option value="Non-Vegetarian">Non-Vegetarian</option>
+                <option value="Vegan">Vegan</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="planner-transport">
+                <span>🚗</span> Local Transportation
+              </label>
+              <select id="planner-transport" class="form-select">
+                <option value="Mixed" selected>Mixed (Cabs + Walking + Transit)</option>
+                <option value="Public Transport">Public Transport (Metro/Buses)</option>
+                <option value="Taxi">Private Taxis / Chauffeur</option>
+                <option value="Rental Car">Self-Drive Rental Car / Bike</option>
+              </select>
+            </div>
+
+            <!-- Additional Preferences Textarea -->
+            <div class="form-group col-span-3">
+              <label class="form-label" for="planner-notes">
+                <span>📝</span> Additional Preferences & Special Requests
+              </label>
+              <textarea id="planner-notes" class="form-textarea" rows="3" placeholder="Tell us if you are traveling with elderly parents, interested in sunset viewpoints, local street food, art galleries, avoiding strenuous treks, etc."></textarea>
+            </div>
+
+          </div>
+
+          <div class="planner-submit-wrap">
+            <button type="submit" class="btn-primary btn-generate">
+              ✨ Generate My Trip
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ====================================================================
+           Generated Itinerary Results Showcase
+           ==================================================================== -->
+      <div id="itinerary-result" class="itinerary-container">
+        
+        <!-- Hero Header injected by JS -->
+        <div id="itinerary-hero-container"></div>
+
+        <!-- Result Action Bar & Tabs -->
+        <div class="result-toolbar">
+          <div class="result-nav-tabs">
+            <button class="tab-btn active" data-tab="panel-timeline">📅 Day-by-Day</button>
+            <button class="tab-btn" data-tab="panel-budget">💰 Budget Breakdown</button>
+            <button class="tab-btn" data-tab="panel-highlights">🌟 Highlights</button>
+            <button class="tab-btn" data-tab="panel-hotels">🏨 Stays</button>
+            <button class="tab-btn" data-tab="panel-food">🍜 Food Guide</button>
+            <button class="tab-btn" data-tab="panel-transport">🚗 Transit Plan</button>
+            <button class="tab-btn" data-tab="panel-packing">🎒 Packing List</button>
+            <button class="tab-btn" data-tab="panel-tips">💡 Travel Tips</button>
+          </div>
+
+          <div class="result-action-buttons">
+            <button id="btn-save-trip" class="btn-secondary" title="Save trip to My Trips">
+              💾 Save This Trip
+            </button>
+            <button id="btn-share-trip" class="btn-secondary" title="Copy trip summary">
+              📋 Share Trip
+            </button>
+            <button id="btn-print-trip" class="btn-secondary" title="Print or save as PDF">
+              🖨️ Download / Print
+            </button>
+            <button id="btn-modify-trip" class="btn-secondary" title="Replan or modify">
+              🔄 Modify
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Panels -->
+        <div id="panel-timeline" class="tab-panel active"></div>
+        <div id="panel-budget" class="tab-panel"></div>
+        <div id="panel-highlights" class="tab-panel"></div>
+        <div id="panel-hotels" class="tab-panel"></div>
+        <div id="panel-food" class="tab-panel"></div>
+        <div id="panel-transport" class="tab-panel"></div>
+        <div id="panel-packing" class="tab-panel"></div>
+        <div id="panel-tips" class="tab-panel"></div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       Destinations Explorer Section
+       ======================================================================== -->
+  <section id="destinations" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">POPULAR DESTINATIONS</span>
+        <h2 class="section-title">Explore Iconic Getaways</h2>
+        <p class="section-subtitle">
+          From the breathtaking passes of Ladakh to the romantic bridges of Paris, select any destination to instantly architect your itinerary.
+        </p>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="destinations-filter-bar">
+        <button class="dest-filter-btn active" data-filter="all">All Destinations</button>
+        <button class="dest-filter-btn" data-filter="India">India</button>
+        <button class="dest-filter-btn" data-filter="Europe">Europe</button>
+        <button class="dest-filter-btn" data-filter="Middle East">Middle East</button>
+      </div>
+
+      <!-- Grid of 8 Featured Cards -->
+      <div id="destinations-grid" class="destinations-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       My Trips Section (LocalStorage)
+       ======================================================================== -->
+  <section id="my-trips" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">OFFLINE PERSISTENCE</span>
+        <h2 class="section-title">My Saved Trips</h2>
+        <p class="section-subtitle">
+          Your saved travel blueprints are securely stored in your browser's localStorage. Revisit itineraries, print guides, or duplicate plans anytime.
+        </p>
+      </div>
+
+      <div class="my-trips-toolbar">
+        <input type="text" id="my-trips-search" class="trips-search-input" placeholder="🔍 Search saved trips by destination or style..." />
+        <button id="btn-clear-trips" class="btn-secondary" style="font-size: 0.85rem;">
+          Clear History
+        </button>
+      </div>
+
+      <div id="saved-trips-grid" class="saved-trips-grid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       Traveler Feedback & Ratings
+       ======================================================================== -->
+  <section id="feedback" class="section feedback-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">TRAVELER VOICES</span>
+        <h2 class="section-title">How Was Your WanderAI Experience?</h2>
+        <p class="section-subtitle">
+          Your feedback helps us make trip planning better. Rate your experience and share a suggestion with future travelers.
+        </p>
+      </div>
+
+      <div class="feedback-layout">
+        <aside class="feedback-overview glass-panel" aria-live="polite">
+          <div class="feedback-overview-icon" aria-hidden="true">✦</div>
+          <div class="feedback-average-row">
+            <strong id="feedback-average">—</strong>
+            <span>/ 5</span>
+          </div>
+          <div id="feedback-average-stars" class="feedback-average-stars" aria-label="No ratings yet">☆☆☆☆☆</div>
+          <p class="feedback-total"><strong id="feedback-count">0</strong> submitted ratings</p>
+          <div class="feedback-divider"></div>
+          <p class="feedback-trust-note">Real ratings from visitors who submit this form. Your feedback is saved in this browser for this project demo.</p>
+        </aside>
+
+        <form id="feedback-form" class="feedback-form glass-panel">
+          <h3>Share your feedback</h3>
+          <p class="feedback-form-intro">How helpful was WanderAI for planning your journey?</p>
+
+          <div class="feedback-field">
+            <label for="feedback-name">Your name <span>(optional)</span></label>
+            <input id="feedback-name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="e.g., Travel lover" />
+          </div>
+
+          <fieldset class="rating-fieldset">
+            <legend>Your rating <span aria-hidden="true">*</span></legend>
+            <div id="feedback-star-picker" class="feedback-star-picker" role="group" aria-label="Choose a rating from one to five stars">
+              <button type="button" class="feedback-star" data-rating="1" aria-label="1 star" aria-pressed="false">★</button>
+              <button type="button" class="feedback-star" data-rating="2" aria-label="2 stars" aria-pressed="false">★</button>
+              <button type="button" class="feedback-star" data-rating="3" aria-label="3 stars" aria-pressed="false">★</button>
+              <button type="button" class="feedback-star" data-rating="4" aria-label="4 stars" aria-pressed="false">★</button>
+              <button type="button" class="feedback-star" data-rating="5" aria-label="5 stars" aria-pressed="false">★</button>
+            </div>
+            <p id="feedback-rating-label" class="feedback-hint" aria-live="polite">Select a star rating</p>
+          </fieldset>
+
+          <div class="feedback-field">
+            <label for="feedback-comment">Your feedback <span>(optional)</span></label>
+            <textarea id="feedback-comment" name="comment" rows="4" maxlength="500" placeholder="What did you like? What could we improve?"></textarea>
+            <span class="feedback-character-note">Up to 500 characters</span>
+          </div>
+
+          <button type="submit" class="btn-primary feedback-submit-btn">Submit feedback <span aria-hidden="true">→</span></button>
+          <p id="feedback-status" class="feedback-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="feedback-reviews-block">
+        <div class="feedback-reviews-heading">
+          <h3>Recent feedback</h3>
+          <span class="feedback-reviews-caption">Latest submissions on this browser</span>
+        </div>
+        <div id="feedback-reviews" class="feedback-reviews-grid">
+          <div class="feedback-empty glass-panel">No reviews yet. Be the first to share your experience!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div><!-- /sub-hero-sections-wrapper -->
+
+  <!-- ========================================================================
+       Floating AI Assistant Chat Widget
+       ======================================================================== -->
+  <button id="ai-assistant-toggle" class="ai-assistant-toggle" title="Chat with WanderAI">
+    <span class="chat-pulse-beacon"></span>
+    <span>💬 Ask WanderAI</span>
+  </button>
+
+  <div id="ai-chat-window" class="chat-window">
+    <div class="chat-header">
+      <div class="chat-header-title">
+        <div class="chat-avatar">AI</div>
+        <div>
+          <div class="chat-name">WanderAI Concierge</div>
+          <div class="chat-status">● Powered by Gemini 3.8 Flash</div>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button id="chat-voice-toggle" class="chat-voice-toggle" type="button" title="Turn spoken replies on or off" aria-pressed="false">🔇 Voice replies: Off</button>
+        <button id="chat-close-btn" class="chat-close-btn" title="Close Chat" aria-label="Close chat">✕</button>
+      </div>
+    </div>
+
+    <div id="chat-body" class="chat-body">
+      <div class="chat-msg assistant">
+        👋 Hello! I am WanderAI, your personal travel intelligence assistant. Ask me anything about sightseeing, packing hacks, local food, or budget tricks!
+      </div>
+    </div>
+
+    <!-- Suggested quick prompts -->
+    <div class="chat-prompts-bar">
+      <span class="prompt-chip">What should I visit in Kashmir?</span>
+      <span class="prompt-chip">What should I pack for Ladakh?</span>
+      <span class="prompt-chip">Plan a romantic day in Paris.</span>
+      <span class="prompt-chip">Best street food in Goa?</span>
+    </div>
+
+    <form id="chat-form" class="chat-footer">
+      <button id="chat-mic-btn" class="chat-mic-btn" type="button" title="Speak your question" aria-label="Speak your question" aria-pressed="false">🎙️</button>
+      <input type="text" id="chat-input" class="chat-input" placeholder="Type or tap the mic to speak..." autocomplete="off" />
+      <button type="submit" class="chat-send-btn" title="Send message" aria-label="Send message">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      </button>
+    </form>
+    <p id="chat-voice-status" class="chat-voice-status" role="status" aria-live="polite">Tap 🎙️ to speak. Turn on voice replies to hear WanderAI.</p>
+  </div>
+
+  <!-- ========================================================================
+       College Mini-Project & Faculty Presentation Modal
+       ======================================================================== -->
+  <div id="viva-modal" class="modal-backdrop">
+    <div class="modal-window glass-panel">
+      <button id="viva-close-btn" class="modal-close-btn" title="Close">✕</button>
+      
+      <span class="section-tag">COLLEGE MINI PROJECT SUBMISSION</span>
+      <h2 style="font-size: 1.85rem; margin-bottom: 8px;">Practical No. 08: Mini Project</h2>
+      <p style="color: var(--accent-purple); font-weight: 600; margin-bottom: 20px;">
+        "Create and Present an AI-Enabled Full Stack Application"
+      </p>
+
+      <div style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
+        <p><strong>Project Title:</strong> WanderAI – Smart AI Trip Planner</p>
+        <p><strong>Student Name / Candidate:</strong> Arya Jagtap</p>
+        <p><strong>Architecture Model:</strong> 3-Tier Full-Stack (Client SPA &bull; Express REST API &bull; Google Gemini API Engine)</p>
+      </div>
+
+      <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--text-primary);">Architecture Flowchart</h3>
+      <div class="arch-flow-diagram">
+        <div class="arch-node">
+          <strong>Frontend Client</strong><br/>
+          <small>HTML5, CSS3, JS<br/>LocalStorage</small>
+        </div>
+        <div class="arch-arrow">➔</div>
+        <div class="arch-node">
+          <strong>REST API</strong><br/>
+          <small>Express.js / Node.js<br/>Port 3000</small>
+        </div>
+        <div class="arch-arrow">➔</div>
+        <div class="arch-node">
+          <strong>AI Engine</strong><br/>
+          <small>Google Gemini API<br/>gemini-3.8-flash</small>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--text-primary);">Key Viva / Faculty Questions & Answers</h3>
+      <div style="display: flex; flex-direction: column; gap: 14px; font-size: 0.9rem;">
+        <div style="background: rgba(255,255,255,0.04); padding: 14px; border-radius: var(--radius-sm);">
+          <strong>Q1: Why is the Gemini API key kept strictly on the backend?</strong><br/>
+          <span style="color: var(--text-secondary);">Exposing API keys in frontend client code compromises security and quota. Our Node.js Express server acts as a secure intermediary proxy, keeping credentials completely hidden from client bundles.</span>
+        </div>
+        <div style="background: rgba(255,255,255,0.04); padding: 14px; border-radius: var(--radius-sm);">
+          <strong>Q2: How is the day-by-day travel plan structured?</strong><br/>
+          <span style="color: var(--text-secondary);">We enforce strict JSON output formatting on Gemini 3.8 Flash, specifying morning, afternoon, evening activities, estimated costs, hotel categories, packing checklists, and local safety tips.</span>
+        </div>
+        <div style="background: rgba(255,255,255,0.04); padding: 14px; border-radius: var(--radius-sm);">
+          <strong>Q3: How does the video background fallback mechanism operate?</strong><br/>
+          <span style="color: var(--text-secondary);">The video engine maintains 8 destinations with dual-layer crossfade. It loads local MP4 files from <code>public/assets/videos/</code> or high-speed CDNs, and if a video stream is interrupted or unsupported, it gracefully switches to curated high-resolution photography without any screen flicker.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Loading Overlay with Airplane flight animation
+       ======================================================================== -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-box glass-panel">
+      <div class="airplane-spinner">
+        <svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="#38bdf8" stroke-width="2">
+          <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"/>
+        </svg>
+      </div>
+      <div id="loading-step-text" class="loading-step-text">Planning your adventure...</div>
+      <div id="loading-subtext" class="loading-subtext">Connecting to Google Gemini AI...</div>
+      <div class="loading-progress-bar">
+        <div class="loading-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Hub -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ========================================================================
+       Footer
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-brand" style="margin-bottom: 12px;">
+            <div class="nav-logo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.3c.4-.2.6-.6.5-1.1z"/></svg>
+            </div>
+            <span class="nav-title">WanderAI</span>
+          </div>
+          <p class="footer-desc">
+            Plan Your Journey. Let AI Create the Adventure. A full-stack AI-enabled travel platform built for Practical No. 08 Mini Project.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#hero" class="footer-link">Home</a></li>
+            <li><a href="#planner" class="footer-link">AI Trip Planner</a></li>
+            <li><a href="#destinations" class="footer-link">Explore Destinations</a></li>
+            <li><a href="#my-trips" class="footer-link">Saved Trips</a></li>
+            <li><a href="#feedback" class="footer-link">Feedback & Ratings</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Destinations</h4>
+          <ul class="footer-links">
+            <li><a href="javascript:void(0)" onclick="populatePlannerWith('Ladakh', 6)" class="footer-link">Ladakh</a></li>
+            <li><a href="javascript:void(0)" onclick="populatePlannerWith('Jammu & Kashmir', 5)" class="footer-link">Jammu & Kashmir</a></li>
+            <li><a href="javascript:void(0)" onclick="populatePlannerWith('Paris', 5)" class="footer-link">Paris</a></li>
+            <li><a href="javascript:void(0)" onclick="populatePlannerWith('Switzerland', 7)" class="footer-link">Switzerland</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Academic Details</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+            Practical No. 08 Mini Project<br />
+            Stack: HTML5 &bull; CSS3 &bull; Vanilla JS &bull; Node.js &bull; Express.js &bull; Google Gemini API<br />
+            Status: Fully Deployed & Verified
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 WanderAI. All rights reserved.</span>
+        <span>Built with Google Gemini 3.8 Flash</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/script.js"></script>
+</body>
+</html>

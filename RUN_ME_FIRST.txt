@@ -1,0 +1,31 @@
+WANDERAI - QUICK START (WINDOWS / VS CODE)
+
+1. Extract the ZIP using Right-click > Extract All.
+2. Open the extracted WanderAI_Voice_Feedback_Updated folder in VS Code.
+3. In VS Code, choose Terminal > New Terminal.
+4. Install the project dependencies once:
+
+   npm.cmd install
+
+5. Start WanderAI:
+
+   npm.cmd run dev
+
+6. Open this address in Chrome:
+
+   http://localhost:3000
+
+Keep the VS Code terminal open while using the website. To stop the server later, click inside the terminal and press Ctrl+C.
+
+NEW FEATURES IN THIS VERSION
+- Chatbot voice input: click the microphone and speak your travel question. In supported Chrome/Edge versions, the recognized text is sent to WanderAI.
+- Spoken AI replies: click "Voice replies: Off" in the chatbot header to turn speech on or off.
+- Feedback & Ratings tab in the top navigation and in the footer.
+- Visitors can select 1–5 stars, optionally add a name and comment, submit feedback, and see recent reviews plus the average rating.
+- Feedback is saved to the current browser's localStorage for this demo; it is not shared between different visitors/devices and is not sent to a database.
+
+NOTES
+- Allow microphone permission when Chrome/Edge asks for it. Voice input may not be supported in all browsers; text chat still works.
+- A Gemini API key is optional for fallback mode. To enable Gemini, copy .env.example to .env and add your GEMINI_API_KEY.
+- The ZIP intentionally does not include node_modules. Run npm.cmd install after extracting it.
+- The existing Ladakh trip-planning destination remains available, while its separate hero background video remains removed.
